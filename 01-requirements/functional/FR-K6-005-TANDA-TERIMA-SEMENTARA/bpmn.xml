@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="Definitions_FR005"
+                  targetNamespace="http://bmtz.id/bpmn/fr-005">
+
+  <bpmn:process id="Process_FR005" name="Penerbitan Tanda Terima Sementara" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_1" name="Donasi Tersimpan">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:task id="Task_1" name="Tampilkan Konfirmasi &amp; No. Rujukan">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:exclusiveGateway id="Gateway_Minta" name="Donatur Minta Tanda Terima?">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_Minta</bpmn:outgoing>
+      <bpmn:outgoing>Flow_TidakMinta</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:endEvent id="EndEvent_TidakMinta" name="Selesai (Tanpa Tanda Terima)">
+      <bpmn:incoming>Flow_TidakMinta</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:task id="Task_Pratinjau" name="Tampilkan Pratinjau Tanda Terima Sementara">
+      <bpmn:incoming>Flow_Minta</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:exclusiveGateway id="Gateway_Cetak" name="Cetak &amp; Printer Terhubung?">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_CetakYa</bpmn:outgoing>
+      <bpmn:outgoing>Flow_CetakTidak</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:task id="Task_Cetak" name="Cetak Struk Tanda Terima Sementara">
+      <bpmn:incoming>Flow_CetakYa</bpmn:incoming>
+      <bpmn:outgoing>Flow_Selesai1</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:task id="Task_Layar" name="Tampilkan di Layar (Alternatif Foto)">
+      <bpmn:incoming>Flow_CetakTidak</bpmn:incoming>
+      <bpmn:outgoing>Flow_Selesai2</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:endEvent id="EndEvent_Selesai" name="Selesai / Transaksi Baru">
+      <bpmn:incoming>Flow_Selesai1</bpmn:incoming>
+      <bpmn:incoming>Flow_Selesai2</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="Task_1" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_1" targetRef="Gateway_Minta" />
+    <bpmn:sequenceFlow id="Flow_TidakMinta" name="Tidak" sourceRef="Gateway_Minta" targetRef="EndEvent_TidakMinta" />
+    <bpmn:sequenceFlow id="Flow_Minta" name="Ya" sourceRef="Gateway_Minta" targetRef="Task_Pratinjau" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Pratinjau" targetRef="Gateway_Cetak" />
+    <bpmn:sequenceFlow id="Flow_CetakYa" name="Ya" sourceRef="Gateway_Cetak" targetRef="Task_Cetak" />
+    <bpmn:sequenceFlow id="Flow_CetakTidak" name="Tidak" sourceRef="Gateway_Cetak" targetRef="Task_Layar" />
+    <bpmn:sequenceFlow id="Flow_Selesai1" sourceRef="Task_Cetak" targetRef="EndEvent_Selesai" />
+    <bpmn:sequenceFlow id="Flow_Selesai2" sourceRef="Task_Layar" targetRef="EndEvent_Selesai" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_FR005">
+    <bpmndi:BPMNPlane id="BPMNPlane_FR005" bpmnElement="Process_FR005">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_1_di" bpmnElement="Task_1">
+        <dc:Bounds x="240" y="160" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Minta_di" bpmnElement="Gateway_Minta" isMarkerVisible="true">
+        <dc:Bounds x="415" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_TidakMinta_di" bpmnElement="EndEvent_TidakMinta">
+        <dc:Bounds x="422" y="302" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Pratinjau_di" bpmnElement="Task_Pratinjau">
+        <dc:Bounds x="520" y="160" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Cetak_di" bpmnElement="Gateway_Cetak" isMarkerVisible="true">
+        <dc:Bounds x="695" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Cetak_di" bpmnElement="Task_Cetak">
+        <dc:Bounds x="800" y="160" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Layar_di" bpmnElement="Task_Layar">
+        <dc:Bounds x="800" y="280" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Selesai_di" bpmnElement="EndEvent_Selesai">
+        <dc:Bounds x="982" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="188" y="200" />
+        <di:waypoint x="240" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="360" y="200" />
+        <di:waypoint x="415" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_TidakMinta_di" bpmnElement="Flow_TidakMinta">
+        <di:waypoint x="440" y="225" />
+        <di:waypoint x="440" y="302" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Minta_di" bpmnElement="Flow_Minta">
+        <di:waypoint x="465" y="200" />
+        <di:waypoint x="520" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="640" y="200" />
+        <di:waypoint x="695" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_CetakYa_di" bpmnElement="Flow_CetakYa">
+        <di:waypoint x="745" y="200" />
+        <di:waypoint x="800" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_CetakTidak_di" bpmnElement="Flow_CetakTidak">
+        <di:waypoint x="720" y="225" />
+        <di:waypoint x="720" y="320" />
+        <di:waypoint x="800" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Selesai1_di" bpmnElement="Flow_Selesai1">
+        <di:waypoint x="920" y="200" />
+        <di:waypoint x="982" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Selesai2_di" bpmnElement="Flow_Selesai2">
+        <di:waypoint x="920" y="320" />
+        <di:waypoint x="1000" y="320" />
+        <di:waypoint x="1000" y="218" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

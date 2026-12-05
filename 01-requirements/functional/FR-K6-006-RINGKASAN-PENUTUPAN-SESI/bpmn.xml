@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="Definitions_FR006"
+                  targetNamespace="http://bmtz.id/bpmn/fr-006">
+
+  <bpmn:process id="Process_FR006" name="Ringkasan Penutupan Sesi Booth" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_1" name="Buka Menu Ringkasan Sesi">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:task id="Task_PilihSesi" name="Pilih Sesi Booth">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:task id="Task_Hitung" name="Hitung Rekap per Metode (Tunai, QRIS, EDC)">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:exclusiveGateway id="Gateway_Sync" name="Ada Data Belum Sinkron?">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_SyncNo</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SyncYes</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:task id="Task_Warning" name="Tampilkan Peringatan Data Belum Sinkron">
+      <bpmn:incoming>Flow_SyncYes</bpmn:incoming>
+      <bpmn:outgoing>Flow_WarningDone</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:task id="Task_Tampil" name="Tampilkan Ringkasan &amp; Total Tunai Serah Terima">
+      <bpmn:incoming>Flow_SyncNo</bpmn:incoming>
+      <bpmn:incoming>Flow_WarningDone</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:exclusiveGateway id="Gateway_Ekspor" name="Cetak / Ekspor Ringkasan?">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_EksporYa</bpmn:outgoing>
+      <bpmn:outgoing>Flow_EksporTidak</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:task id="Task_Ekspor" name="Cetak atau Ekspor PDF/CSV">
+      <bpmn:incoming>Flow_EksporYa</bpmn:incoming>
+      <bpmn:outgoing>Flow_Selesai1</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:endEvent id="EndEvent_Selesai" name="Selesai">
+      <bpmn:incoming>Flow_Selesai1</bpmn:incoming>
+      <bpmn:incoming>Flow_EksporTidak</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="Task_PilihSesi" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_PilihSesi" targetRef="Task_Hitung" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Hitung" targetRef="Gateway_Sync" />
+    <bpmn:sequenceFlow id="Flow_SyncNo" name="Tidak" sourceRef="Gateway_Sync" targetRef="Task_Tampil" />
+    <bpmn:sequenceFlow id="Flow_SyncYes" name="Ya" sourceRef="Gateway_Sync" targetRef="Task_Warning" />
+    <bpmn:sequenceFlow id="Flow_WarningDone" sourceRef="Task_Warning" targetRef="Task_Tampil" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_Tampil" targetRef="Gateway_Ekspor" />
+    <bpmn:sequenceFlow id="Flow_EksporYa" name="Ya" sourceRef="Gateway_Ekspor" targetRef="Task_Ekspor" />
+    <bpmn:sequenceFlow id="Flow_EksporTidak" name="Tidak" sourceRef="Gateway_Ekspor" targetRef="EndEvent_Selesai" />
+    <bpmn:sequenceFlow id="Flow_Selesai1" sourceRef="Task_Ekspor" targetRef="EndEvent_Selesai" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_FR006">
+    <bpmndi:BPMNPlane id="BPMNPlane_FR006" bpmnElement="Process_FR006">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_PilihSesi_di" bpmnElement="Task_PilihSesi">
+        <dc:Bounds x="240" y="160" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Hitung_di" bpmnElement="Task_Hitung">
+        <dc:Bounds x="410" y="160" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Sync_di" bpmnElement="Gateway_Sync" isMarkerVisible="true">
+        <dc:Bounds x="595" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Warning_di" bpmnElement="Task_Warning">
+        <dc:Bounds x="555" y="280" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Tampil_di" bpmnElement="Task_Tampil">
+        <dc:Bounds x="700" y="160" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Ekspor_di" bpmnElement="Gateway_Ekspor" isMarkerVisible="true">
+        <dc:Bounds x="875" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ekspor_di" bpmnElement="Task_Ekspor">
+        <dc:Bounds x="980" y="160" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Selesai_di" bpmnElement="EndEvent_Selesai">
+        <dc:Bounds x="1152" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="188" y="200" />
+        <di:waypoint x="240" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="360" y="200" />
+        <di:waypoint x="410" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="540" y="200" />
+        <di:waypoint x="595" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SyncNo_di" bpmnElement="Flow_SyncNo">
+        <di:waypoint x="645" y="200" />
+        <di:waypoint x="700" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SyncYes_di" bpmnElement="Flow_SyncYes">
+        <di:waypoint x="620" y="225" />
+        <di:waypoint x="620" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_WarningDone_di" bpmnElement="Flow_WarningDone">
+        <di:waypoint x="685" y="320" />
+        <di:waypoint x="760" y="320" />
+        <di:waypoint x="760" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="820" y="200" />
+        <di:waypoint x="875" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_EksporYa_di" bpmnElement="Flow_EksporYa">
+        <di:waypoint x="925" y="200" />
+        <di:waypoint x="980" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_EksporTidak_di" bpmnElement="Flow_EksporTidak">
+        <di:waypoint x="900" y="225" />
+        <di:waypoint x="900" y="320" />
+        <di:waypoint x="1170" y="320" />
+        <di:waypoint x="1170" y="218" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Selesai1_di" bpmnElement="Flow_Selesai1">
+        <di:waypoint x="1100" y="200" />
+        <di:waypoint x="1152" y="200" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
