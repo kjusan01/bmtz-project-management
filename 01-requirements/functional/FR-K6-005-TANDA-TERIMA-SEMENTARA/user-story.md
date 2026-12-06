@@ -44,7 +44,7 @@
 ## UI Mockup
 
 ### Screen 1: Konfirmasi Penyimpanan & Opsi Terbitkan Tanda Terima
-![Konfirmasi Terbit Tanda Terima](./ui-mockup/konfirmasi-terbit-tanda-terima.jpg)
+![Konfirmasi Terbit Tanda Terima](./ui-mockup/konfirmasi-terbit-tanda-terima.png)
 
 ### Screen 2: Pratinjau Tanda Terima Sementara
-![Pratinjau Tanda Terima Sementara](./ui-mockup/tanda-terima-sementara.jpg)
+![Pratinjau Tanda Terima Sementara](./ui-mockup/tanda-terima-sementara.png)

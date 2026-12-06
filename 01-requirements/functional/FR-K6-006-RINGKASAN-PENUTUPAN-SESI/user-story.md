@@ -44,7 +44,7 @@
 ## UI Mockup
 
 ### Screen 1: Ringkasan Penutupan Sesi Booth
-![Ringkasan Penutupan Sesi Booth](./ui-mockup/ringkasan-penutupan-sesi.jpg)
+![Ringkasan Penutupan Sesi Booth](./ui-mockup/ringkasan-penutupan-sesi.png)
 
 ### Screen 2: Pratinjau Cetak / Ekspor Ringkasan Serah Terima
-![Pratinjau Cetak Ringkasan](./ui-mockup/preview-cetak-ringkasan.jpg)
+![Pratinjau Cetak Ringkasan](./ui-mockup/preview-cetak-ringkasan.png)
