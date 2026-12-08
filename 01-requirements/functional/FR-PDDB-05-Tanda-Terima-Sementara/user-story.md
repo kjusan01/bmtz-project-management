@@ -1,4 +1,4 @@
-# FR-005: Penerbitan Tanda Terima Sementara
+# FR-05: Penerbitan Tanda Terima Sementara
 
 ## User Story
 **Sebagai** Petugas Booth,  
