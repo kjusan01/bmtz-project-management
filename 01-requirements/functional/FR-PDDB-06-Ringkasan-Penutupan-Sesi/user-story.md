@@ -1,4 +1,4 @@
-# FR-006: Ringkasan Penutupan Sesi Booth
+# FR-06: Ringkasan Penutupan Sesi Booth
 
 ## User Story
 **Sebagai** Petugas Booth dan Penanggung Jawab Booth,  
